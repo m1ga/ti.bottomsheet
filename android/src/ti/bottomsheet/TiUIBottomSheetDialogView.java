@@ -40,6 +40,9 @@ import java.util.HashMap;
 public class TiUIBottomSheetDialogView extends TiUIView {
     private static final String TAG = "TiUIBottomSheetDialogView";
 
+    /** Empty space in dp below the bar inside Material's 48dp tall drag handle view. */
+    private static final int DRAG_HANDLE_SPACE_DP = 32;
+
     private final LinearLayoutCompat layout;
     private final float density = TiApplication.getInstance().getResources().getDisplayMetrics().density;
 
@@ -53,6 +56,7 @@ public class TiUIBottomSheetDialogView extends TiUIView {
     private int backgroundColor = Color.WHITE;
     private Object borderRadius;
     private BottomSheetDragHandleView dragHandle;
+    private int dragIndicatorSpacingPx = -1;
 
     private final BottomSheetBehavior.BottomSheetCallback callback = new BottomSheetBehavior.BottomSheetCallback() {
         @Override
@@ -237,6 +241,9 @@ public class TiUIBottomSheetDialogView extends TiUIView {
         if (d.containsKeyAndNotNull(TiC.PROPERTY_BORDER_RADIUS)) {
             setBorderRadius(d.get(TiC.PROPERTY_BORDER_RADIUS));
         }
+        if (d.containsKeyAndNotNull("dragIndicatorSpacing")) {
+            setDragIndicatorSpacing(d.get("dragIndicatorSpacing"));
+        }
         if (d.containsKeyAndNotNull("dragIndicator")) {
             setDragIndicator(TiConvert.toBoolean(d.get("dragIndicator"), false));
         }
@@ -256,6 +263,8 @@ public class TiUIBottomSheetDialogView extends TiUIView {
             setBorderRadius(newValue);
         } else if (key.equals("dragIndicator")) {
             setDragIndicator(TiConvert.toBoolean(newValue, false));
+        } else if (key.equals("dragIndicatorSpacing")) {
+            setDragIndicatorSpacing(newValue);
         } else {
             super.propertyChanged(key, oldValue, newValue, proxy);
         }
@@ -274,11 +283,34 @@ public class TiUIBottomSheetDialogView extends TiUIView {
             LinearLayoutCompat.LayoutParams lp = new LinearLayoutCompat.LayoutParams(
                     LinearLayoutCompat.LayoutParams.WRAP_CONTENT, LinearLayoutCompat.LayoutParams.WRAP_CONTENT);
             lp.gravity = Gravity.CENTER_HORIZONTAL;
+            lp.bottomMargin = dragHandleBottomMargin();
             layout.addView(dragHandle, 0, lp);
         } else {
             layout.removeView(dragHandle);
             dragHandle = null;
         }
+    }
+
+    /**
+     * Sets the space between the bar of the drag handle and the content below it.
+     * Null restores the spacing of the Material handle.
+     */
+    private void setDragIndicatorSpacing(Object value) {
+        dragIndicatorSpacingPx = value == null
+                ? -1 : Math.max(0, TiBottomSheetUtil.toPixels(value, TiDimension.TYPE_HEIGHT, layout));
+        if (dragHandle != null) {
+            LinearLayoutCompat.LayoutParams lp = (LinearLayoutCompat.LayoutParams) dragHandle.getLayoutParams();
+            lp.bottomMargin = dragHandleBottomMargin();
+            dragHandle.setLayoutParams(lp);
+        }
+    }
+
+    /**
+     * The handle view keeps its full height. A negative margin lets the content
+     * overlap the empty space below the bar.
+     */
+    private int dragHandleBottomMargin() {
+        return dragIndicatorSpacingPx < 0 ? 0 : dragIndicatorSpacingPx - Math.round(DRAG_HANDLE_SPACE_DP * density);
     }
 
     private void setCancelable(boolean value) {

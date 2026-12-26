@@ -95,6 +95,7 @@ Without a `peakHeight` the iOS sheet (iOS 16+) is sized to its content: the `tit
 * `title` (String) — optional title shown at the top of the sheet
 * `titleColor` (String) — color of the title text (overrides auto light/dark selection)
 * `dragIndicator` (Boolean) — show the native drag handle above the title and options (Material handle on Android, system grabber on iOS with the content inset 20pt below it) (default: false)
+* `dragIndicatorSpacing` (Number | String, Android only) — space between the bar of the drag handle and the content below it, e.g. `8` or `"8dp"`. The `title` and each option add their own 15dp of padding to this space. Use it together with `dragIndicator: true` (default: the spacing of the Material handle, about 32dp)
 * `destructive` (Number) — index of the option that is shown in red (same as `Ti.UI.OptionDialog`)
 * `options` (String[] | Object[]) — array of option strings, or array of objects `{ title, color, image }` where `color` and `image` are optional and image can be a local file path or a Blob
 

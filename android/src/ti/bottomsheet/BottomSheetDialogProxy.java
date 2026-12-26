@@ -13,7 +13,8 @@ import java.util.HashMap;
                 "peakHeight",
                 "cancelable",
                 "dimAmount",
-                "dragIndicator"
+                "dragIndicator",
+                "dragIndicatorSpacing"
         })
 public class BottomSheetDialogProxy extends TiViewProxy {
 

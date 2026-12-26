@@ -15,4 +15,4 @@ name: ti.bottomsheet
 moduleid: ti.bottomsheet
 guid: 408496a9-b140-4ba0-a223-80d91b001fae
 platform: android
-minsdk: 13.4.0
+minsdk: 14.0.0
